@@ -320,7 +320,7 @@ function openTool(id){
   const el=document.getElementById("word-text");
   el.addEventListener("input",()=>{
    const s=el.value;
-   const words=s.trim()?s.trim().split(/\\s+/).length:0;
+   const words=s.trim()?s.trim().split(/\s+/).length:0;
    const sentences=s.trim()?s.split(/[.!?]+/).filter(x=>x.trim()).length:0;
    document.getElementById("word-result").textContent=`Words: ${words} | Characters: ${s.length} | Sentences: ${sentences}`;
   });
@@ -369,7 +369,7 @@ function convertCase(type){
  let out=s;
  if(type==="upper")out=s.toUpperCase();
  if(type==="lower")out=s.toLowerCase();
- if(type==="title")out=s.toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase());
+ if(type==="title")out=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
  document.getElementById("case-output").value=out;
 }
 function generatePassword(){
