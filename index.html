@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Toolora is your home for free online tools, AI resources and productivity utilities.">
+<meta name="keywords" content="free online tools, AI tools, QR generator, image compressor, word counter">
+<meta name="theme-color" content="#101024">
+<title>Toolora — Free Tools for Everyone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+  --bg:#0d0d1b;
+  --panel:#17172b;
+  --panel2:#20203a;
+  --text:#f7f7ff;
+  --muted:#a5a5bc;
+  --purple:#9874ff;
+  --pink:#e17aff;
+  --line:#30304a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(13,13,27,.93);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:var(--purple)}
+.navlinks{display:flex;gap:25px;align-items:center;color:var(--muted);font-size:14px}
+.navlinks a:hover{color:white}
+.navbtn,.primary{
+  background:linear-gradient(120deg,var(--purple),var(--pink));
+  color:white;border:0;border-radius:10px;
+  padding:12px 19px;font-weight:700;
+}
+.hero{
+  text-align:center;padding:90px 15px 65px;
+  background:radial-gradient(ellipse at 50% 0%,#39306c 0%,#17132f 34%,transparent 72%);
+}
+.tag{
+  display:inline-block;border:1px solid #65539e;
+  background:#292047;color:#d9caff;
+  border-radius:30px;padding:7px 14px;
+  font-size:12px;font-weight:700;margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(38px,7vw,70px);
+  line-height:1.1;letter-spacing:-3px;
+  max-width:850px;margin:auto;
+}
+.gradient{
+  background:linear-gradient(90deg,#a78bfa,#ef9bff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:650px;margin:22px auto;font-size:16px}
+.searchbox{
+  display:flex;max-width:620px;margin:30px auto 0;
+  background:white;border-radius:14px;padding:6px;
+  box-shadow:0 15px 55px #0007;
+}
+.searchbox input{
+  flex:1;min-width:0;border:0;outline:0;
+  padding:13px 15px;color:#17172b;background:transparent;
+}
+.searchbox button{border:0;border-radius:10px;padding:0 22px;background:#7957ed;color:white;font-weight:700}
+.stats{display:flex;justify-content:center;gap:35px;margin-top:34px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.stats strong{color:white}
+.section{padding:65px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}
+.section h2{font-size:30px;letter-spacing:-1px}
+.sub{color:var(--muted);font-size:14px;margin-top:5px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.cat{
+  padding:9px 15px;border-radius:30px;
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--muted);font-size:13px;
+}
+.cat.active,.cat:hover{background:#40316f;border-color:#8766ef;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:22px;
+  transition:.2s;display:flex;flex-direction:column;min-height:190px;
+}
+.card:hover{transform:translateY(-4px);border-color:#8467df;background:#1c1b34}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.tool-icon{
+  width:46px;height:46px;border-radius:13px;
+  display:grid;place-items:center;background:#302650;font-size:23px;
+}
+.small-tag{font-size:10px;color:#d3c4ff;background:#322750;padding:5px 9px;border-radius:20px}
+.card h3{font-size:17px;margin-top:15px}
+.card p{font-size:13px;color:var(--muted);margin-top:5px;flex:1}
+.open-tool{margin-top:15px;color:#bdabff;font-weight:700;font-size:13px}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)}
+.feature{
+  background:linear-gradient(120deg,#201b40,#19152c);
+  border:1px solid #493a70;border-radius:22px;padding:35px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;
+}
+.feature h2{font-size:27px}
+.feature p{color:var(--muted);font-size:14px;margin-top:8px;max-width:570px}
+.ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+.ai-card{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.ai-card p{color:var(--muted);font-size:12px;margin:5px 0 12px}
+.ai-card a{color:#c4b0ff;font-size:12px;font-weight:700}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.about-item{background:var(--panel);border-radius:15px;padding:23px;border:1px solid var(--line)}
+.about-item .emoji{font-size:25px}
+.about-item h3{margin:12px 0 5px}
+.about-item p{font-size:13px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:13px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{margin-left:15px}
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#050510dc;overflow-y:auto;padding:25px 12px;
+}
+.modal.show{display:flex;align-items:flex-start;justify-content:center}
+.modal-box{
+  background:#19192d;border:1px solid #41415d;border-radius:18px;
+  width:min(600px,100%);padding:25px;margin:auto;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{background:#303047;color:white;border:0;border-radius:9px;padding:7px 12px}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;color:#c9c9dd;margin-bottom:7px}
+.field input,.field textarea,.field select{
+  width:100%;padding:12px;border:1px solid #45455f;
+  border-radius:9px;background:#101021;color:white;outline:none;
+}
+.field textarea{min-height:120px;resize:vertical}
+.action{background:var(--purple);color:white;border:0;padding:11px 17px;border-radius:9px;font-weight:700}
+.result{margin-top:15px;padding:13px;border-radius:9px;background:#282743;color:#e0d8ff;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px}
+#qr-output{background:white;padding:12px;display:inline-block;margin-top:15px}
+#qr-output img{display:block}
+.notice{color:var(--muted);font-size:12px;margin-top:10px}
+.hidden{display:none}
+@media(max-width:800px){
+ .grid,.ai-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid{grid-template-columns:1fr}
+ .navlinks{gap:12px}
+}
+@media(max-width:550px){
+ .nav{height:65px}.navlinks a:not(.navbtn){display:none}
+ .hero{padding:65px 10px 45px}
+ .hero h1{letter-spacing:-1.8px}
+ .grid,.ai-grid{grid-template-columns:1fr}
+ .section{padding:45px 0}
+ .section h2{font-size:25px}
+ .feature{padding:23px;display:block}
+ .feature .primary{margin-top:18px}
+ .searchbox button{padding:0 13px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="container nav">
+  <a class="logo" href="#">tool<span>ora.</span></a>
+  <nav class="navlinks">
+   <a href="#tools">Free Tools</a>
+   <a href="#ai">AI Directory</a>
+   <a href="#about">About</a>
+   <a class="navbtn" href="#tools">Explore Tools</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="tag">✦ YOUR EVERYDAY PRODUCTIVITY HUB</div>
+ <h1>Powerful tools.<br><span class="gradient">Zero complexity.</span></h1>
+ <p>Discover useful free online tools and explore AI resources to make your everyday work faster and easier.</p>
+ <div class="searchbox">
+  <input id="search" type="search" placeholder="Search for a tool...">
+  <button onclick="document.querySelector('#tools').scrollIntoView()">Search</button>
+ </div>
+ <div class="stats">
+  <span>✦ <strong>Free utilities</strong></span>
+  <span>🌍 <strong>Worldwide access</strong></span>
+  <span>⚡ <strong>Simple & fast</strong></span>
+ </div>
+</section>
+
+<section class="section" id="tools">
+ <div class="container">
+  <div class="section-head">
+   <div><h2>Explore Free Tools</h2><p class="sub">Useful tools for your everyday tasks.</p></div>
+  </div>
+  <div class="categories" id="categories">
+   <button class="cat active" data-cat="All">All Tools</button>
+   <button class="cat" data-cat="Text">Text</button>
+   <button class="cat" data-cat="Developer">Developer</button>
+   <button class="cat" data-cat="Images">Images</button>
+   <button class="cat" data-cat="Productivity">Productivity</button>
+  </div>
+  <div class="grid" id="tool-grid"></div>
+ </div>
+</section>
+
+<section class="section" id="ai">
+ <div class="container">
+  <div class="feature">
+   <div>
+    <h2>Discover the world of AI</h2>
+    <p>Explore popular AI platforms for writing, image creation, research and productivity. These are third-party services; their own terms and pricing apply.</p>
+   </div>
+   <a class="primary" href="#ai-directory">Explore AI Tools ↗</a>
+  </div>
+  <div class="ai-grid" id="ai-directory">
+   <div class="ai-card"><strong>🤖 ChatGPT</strong><p>AI assistant for writing, learning and ideas.</p><a href="https://chatgpt.com/" target="_blank" rel="noopener">Visit website ↗</a></div>
+   <div class="ai-card"><strong>✨ Google Gemini</strong><p>AI assistant for research and creativity.</p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Visit website ↗</a></div>
+   <div class="ai-card"><strong>🎨 Canva</strong><p>Design graphics, presentations and more.</p><a href="https://www.canva.com/" target="_blank" rel="noopener">Visit website ↗</a></div>
+   <div class="ai-card"><strong>🖼️ Adobe Firefly</strong><p>Explore AI-powered creative tools.</p><a href="https://firefly.adobe.com/" target="_blank" rel="noopener">Visit website ↗</a></div>
+   <div class="ai-card"><strong>🎬 Runway</strong><p>AI-powered video and creative production.</p><a href="https://runwayml.com/" target="_blank" rel="noopener">Visit website ↗</a></div>
+   <div class="ai-card"><strong>🎙️ ElevenLabs</strong><p>AI voice and audio creation platform.</p><a href="https://elevenlabs.io/" target="_blank" rel="noopener">Visit website ↗</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container">
+  <div class="section-head"><div><h2>Why Toolora?</h2><p class="sub">Making digital work simpler for everyone.</p></div></div>
+  <div class="about-grid">
+   <div class="about-item"><div class="emoji">⚡</div><h3>Fast & Simple</h3><p>Easy-to-use tools with straightforward interfaces.</p></div>
+   <div class="about-item"><div class="emoji">🌍</div><h3>Made for Everyone</h3><p>Access Toolora from anywhere in the world.</p></div>
+   <div class="about-item"><div class="emoji">🔓</div><h3>Free Utilities</h3><p>Use our browser-based utilities without creating an account.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-inner">
+  <div><strong style="color:white;font-size:20px">toolora.</strong><p>Useful tools for a smarter digital life.</p><p>© <span id="year"></span> Toolora. All rights reserved.</p></div>
+  <div><a href="#tools">Tools</a><a href="#ai">AI Directory</a><a href="#about">About</a><a href="mailto:hello@toolora.example">Contact</a></div>
+ </div>
+</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-box">
+  <div class="modal-head"><h2 id="modal-title">Tool</h2><button class="close" onclick="closeModal()">✕ Close</button></div>
+  <div id="modal-content"></div>
+ </div>
+</div>
+
+<script>
+const tools = [
+ {id:"word",name:"Word Counter",desc:"Count words, characters and sentences.",icon:"📝",cat:"Text",tag:"Popular"},
+ {id:"case",name:"Case Converter",desc:"Convert text to uppercase, lowercase and title case.",icon:"🔠",cat:"Text"},
+ {id:"password",name:"Password Generator",desc:"Create a random strong password.",icon:"🔐",cat:"Productivity"},
+ {id:"qr",name:"QR Code Generator",desc:"Create a QR code from text or a link.",icon:"▦",cat:"Productivity",tag:"Popular"},
+ {id:"image",name:"Image Compressor",desc:"Reduce image file size in your browser.",icon:"🖼️",cat:"Images"},
+ {id:"json",name:"JSON Formatter",desc:"Format and validate JSON text.",icon:"{}",cat:"Developer"},
+ {id:"url",name:"URL Encoder",desc:"Encode or decode URL text.",icon:"🔗",cat:"Developer"},
+ {id:"speech",name:"Text to Speech",desc:"Listen to text using your browser voice.",icon:"🔊",cat:"Productivity"}
+];
+
+let activeCategory="All";
+const grid=document.getElementById("tool-grid");
+
+function renderTools(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const filtered=tools.filter(t=>(activeCategory==="All"||t.cat===activeCategory)&&
+ (t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)||t.cat.toLowerCase().includes(q)));
+ grid.innerHTML="";
+ if(!filtered.length){grid.innerHTML='<div class="empty">No tools found. Try another search.</div>';return;}
+ filtered.forEach(t=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`<div class="card-top"><div class="tool-icon">${t.icon}</div>${t.tag?`<span class="small-tag">${t.tag}</span>`:""}</div><h3>${t.name}</h3><p>${t.desc}</p><span class="open-tool">Open tool →</span>`;
+  card.addEventListener("click",()=>openTool(t.id));
+  grid.appendChild(card);
+ });
+}
+document.getElementById("search").addEventListener("input",renderTools);
+document.querySelectorAll(".cat").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");activeCategory=btn.dataset.cat;renderTools();
+ });
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const modal=document.getElementById("modal");
+const content=document.getElementById("modal-content");
+function show(title,html){
+ document.getElementById("modal-title").textContent=title;
+ content.innerHTML=html;modal.classList.add("show");
+}
+function closeModal(){modal.classList.remove("show");content.innerHTML="";}
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+function openTool(id){
+ if(id==="word")show("Word Counter",`
+ <div class="field"><label>Your text</label><textarea id="word-text" placeholder="Type or paste your text here..."></textarea></div>
+ <div class="result" id="word-result">Words: 0 | Characters: 0 | Sentences: 0</div>`);
+ if(id==="word"){
+  const el=document.getElementById("word-text");
+  el.addEventListener("input",()=>{
+   const s=el.value;
+   const words=s.trim()?s.trim().split(/\\s+/).length:0;
+   const sentences=s.trim()?s.split(/[.!?]+/).filter(x=>x.trim()).length:0;
+   document.getElementById("word-result").textContent=`Words: ${words} | Characters: ${s.length} | Sentences: ${sentences}`;
+  });
+ }
+ if(id==="case")show("Case Converter",`
+ <div class="field"><label>Your text</label><textarea id="case-text" placeholder="Enter text..."></textarea></div>
+ <button class="action" onclick="convertCase('upper')">UPPERCASE</button>
+ <button class="action" onclick="convertCase('lower')">lowercase</button>
+ <button class="action" onclick="convertCase('title')">Title Case</button>
+ <div class="field"><textarea id="case-output" placeholder="Converted text..." readonly></textarea></div>
+ <button class="action" onclick="copyResult('case-output')">Copy result</button>`);
+ if(id==="password")show("Password Generator",`
+ <div class="field"><label>Password length</label><input type="number" id="pass-length" min="8" max="64" value="16"></div>
+ <button class="action" onclick="generatePassword()">Generate password</button>
+ <div class="result" id="pass-result">Your password will appear here.</div>
+ <button class="action" onclick="copyText(document.getElementById('pass-result').textContent)">Copy password</button>`);
+ if(id==="qr")show("QR Code Generator",`
+ <div class="field"><label>Enter text or website URL</label><input id="qr-text" placeholder="https://example.com"></div>
+ <button class="action" onclick="makeQR()">Generate QR Code</button>
+ <div id="qr-output"></div><p class="notice">QR library needs an internet connection.</p>`);
+ if(id==="image")show("Image Compressor",`
+ <div class="field"><label>Select an image</label><input id="image-file" type="file" accept="image/*"></div>
+ <div class="field"><label>Image quality (0.1 to 1)</label><input id="image-quality" type="number" min="0.1" max="1" step="0.1" value="0.7"></div>
+ <button class="action" onclick="compressImage()">Compress image</button>
+ <div id="image-result" class="result">Your compressed image will appear here.</div>
+ <p class="notice">Images are processed in your browser. Results depend on image type and quality.</p>`);
+ if(id==="json")show("JSON Formatter",`
+ <div class="field"><label>JSON input</label><textarea id="json-input" placeholder='{"name":"Toolora"}'></textarea></div>
+ <button class="action" onclick="formatJSON()">Format JSON</button>
+ <div class="field"><label>Formatted result</label><textarea id="json-output" readonly></textarea></div>
+ <button class="action" onclick="copyResult('json-output')">Copy result</button>`);
+ if(id==="url")show("URL Encoder / Decoder",`
+ <div class="field"><label>Text or URL</label><textarea id="url-input" placeholder="Enter text..."></textarea></div>
+ <button class="action" onclick="convertURL('encode')">Encode</button>
+ <button class="action" onclick="convertURL('decode')">Decode</button>
+ <div class="field"><textarea id="url-output" readonly placeholder="Result..."></textarea></div>
+ <button class="action" onclick="copyResult('url-output')">Copy result</button>`);
+ if(id==="speech")show("Text to Speech",`
+ <div class="field"><label>Enter text to speak</label><textarea id="speech-text" placeholder="Write something..."></textarea></div>
+ <button class="action" onclick="speakText()">▶ Speak</button>
+ <button class="action" onclick="stopSpeech()">■ Stop</button>
+ <p class="notice">Voice availability depends on your browser and device.</p>`);
+}
+function convertCase(type){
+ const s=document.getElementById("case-text").value;
+ let out=s;
+ if(type==="upper")out=s.toUpperCase();
+ if(type==="lower")out=s.toLowerCase();
+ if(type==="title")out=s.toLowerCase().replace(/\\b\\w/g,c=>c.toUpperCase());
+ document.getElementById("case-output").value=out;
+}
+function generatePassword(){
+ const len=Math.max(8,Math.min(64,Number(document.getElementById("pass-length").value)||16));
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
+ let out="";
+ const bytes=new Uint32Array(len);crypto.getRandomValues(bytes);
+ for(let i=0;i<len;i++)out+=chars[bytes[i]%chars.length];
+ document.getElementById("pass-result").textContent=out;
+}
+function makeQR(){
+ const text=document.getElementById("qr-text").value.trim();
+ const box=document.getElementById("qr-output");box.innerHTML="";
+ if(!text){box.textContent="Please enter some text first.";return;}
+ if(typeof QRCode==="undefined"){box.textContent="QR library could not load. Check your internet connection.";return;}
+ new QRCode(box,{text,width:190,height:190,colorDark:"#000000",colorLight:"#ffffff"});
+}
+function compressImage(){
+ const file=document.getElementById("image-file").files[0];
+ const result=document.getElementById("image-result");
+ if(!file){result.textContent="Please select an image first.";return;}
+ const quality=Math.max(.1,Math.min(1,Number(document.getElementById("image-quality").value)||.7));
+ const reader=new FileReader();
+ reader.onload=e=>{
+  const img=new Image();
+  img.onload=()=>{
+   const canvas=document.createElement("canvas");
+   canvas.width=img.width;canvas.height=img.height;
+   canvas.getContext("2d").drawImage(img,0,0);
+   canvas.toBlob(blob=>{
+    if(!blob){result.textContent="Could not compress this image.";return;}
+    const url=URL.createObjectURL(blob);
+    const size=n=>(n/1024).toFixed(1)+" KB";
+    result.innerHTML="";
+    const info=document.createElement("p");
+    info.textContent=`Original: ${size(file.size)} | Compressed: ${size(blob.size)}`;
+    const link=document.createElement("a");
+    link.href=url;link.download="toolora-compressed.jpg";
+    link.textContent="Download compressed image";
+    link.style.cssText="display:inline-block;margin-top:12px;color:#d4c4ff;font-weight:bold";
+    result.append(info,link);
+   },"image/jpeg",quality);
+  };
+  img.onerror=()=>result.textContent="Unable to read this image.";
+  img.src=e.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+function formatJSON(){
+ const input=document.getElementById("json-input").value;
+ const out=document.getElementById("json-output");
+ try{out.value=JSON.stringify(JSON.parse(input),null,2);}
+ catch(e){out.value="Invalid JSON: "+e.message;}
+}
+function convertURL(mode){
+ const s=document.getElementById("url-input").value;
+ try{document.getElementById("url-output").value=mode==="encode"?encodeURIComponent(s):decodeURIComponent(s);}
+ catch(e){document.getElementById("url-output").value="Invalid encoded text.";}
+}
+function copyResult(id){copyText(document.getElementById(id).value);}
+async function copyText(text){
+ try{await navigator.clipboard.writeText(text);alert("Copied!");}
+ catch(e){alert("Copy is not available. Please select and copy the text manually.");}
+}
+function speakText(){
+ const text=document.getElementById("speech-text").value.trim();
+ if(!text){alert("Please enter some text.");return;}
+ if(!("speechSynthesis" in window)){alert("Speech is not supported in this browser.");return;}
+ speechSynthesis.cancel();
+ speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+}
+function stopSpeech(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+
+renderTools();
+</script>
+</body>
+</html>
